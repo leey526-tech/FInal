@@ -1,0 +1,621 @@
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:root {
+    --desktop: #008080;
+    --plastic: #d4d0c8;
+    --ink: #35442c;
+    --lcd: #aab69a;
+    --blue: #000080;
+}
+
+body {
+    margin: 0;
+    background: var(--desktop);
+    font-family: "Courier New", monospace;
+    font-size: 15px;
+    color: #222;
+    overflow: hidden;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    background: var(--plastic);
+    color: #222;
+    border: 2px solid;
+    border-color: white #555 #555 white;
+    padding: 7px 12px;
+    font-weight: bold;
+}
+
+button:active {
+    border-color: #555 white white #555;
+}
+
+button:focus-visible {
+    outline: 2px dashed var(--blue);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* DESKTOP */
+
+#desktop {
+    height: 100dvh;
+    position: relative;
+    overflow: hidden;
+}
+
+.wall {
+    position: absolute;
+    left: 55%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #b7d3cc;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.wall h1 {
+    font-size: clamp(30px, 7vw, 90px);
+    letter-spacing: -0.08em;
+    margin: 0;
+    text-shadow: 3px 3px #005d5d;
+}
+
+.wall p {
+    letter-spacing: 0.4em;
+}
+
+.wall small {
+    font-size: 11px;
+}
+
+/* DESKTOP ICONS */
+
+nav {
+    position: absolute;
+    inset: 15px 15px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.icon {
+    pointer-events: auto;
+    background: none;
+    border: 1px solid transparent;
+    color: white;
+    width: 105px;
+    height: 80px;
+    font-size: 12px;
+    font-weight: normal;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 5px;
+}
+
+.icon svg {
+    width: 42px;
+    height: 42px;
+}
+
+.icon.selected {
+    background: #00008088;
+    border: 1px dotted white;
+}
+
+.icon:last-child {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+
+/* TASKBAR */
+
+footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: var(--plastic);
+    border-top: 2px solid white;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px;
+    z-index: 10000;
+}
+
+footer button {
+    font-size: 12px;
+    padding: 4px 8px;
+}
+
+#tasks {
+    flex: 1;
+    display: flex;
+    gap: 4px;
+    overflow: auto;
+}
+
+time {
+    border: 2px inset #eee;
+    padding: 5px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* WINDOWS */
+
+.window {
+    position: absolute;
+    background: var(--plastic);
+    border: 2px solid;
+    border-color: white #444 #444 white;
+    box-shadow: 5px 6px #003f3f66;
+    padding: 3px;
+    width: min(var(--w, 540px), calc(100vw - 12px));
+    max-height: calc(100dvh - 48px);
+    display: flex;
+    flex-direction: column;
+}
+
+.window header {
+    background: var(--blue);
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 5px;
+    font-weight: bold;
+    font-size: 13px;
+    min-height: 28px;
+    cursor: move;
+    touch-action: none;
+    user-select: none;
+}
+
+.window header span {
+    flex: 1;
+}
+
+.window header button {
+    padding: 0;
+    width: 22px;
+    height: 21px;
+}
+
+.window.inactive header {
+    background: #777;
+}
+
+.body {
+    overflow: auto;
+    padding: 8px;
+    min-height: 0;
+}
+
+/* UNSENT DEVICE */
+
+.device {
+    background: #c9c6bb;
+    border: 2px outset #eee;
+    border-radius: 14px;
+    padding: 17px;
+    box-shadow: inset 0 -5px #aaa79b;
+}
+
+.brand {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #4b4d43;
+    margin-bottom: 10px;
+}
+
+.brand strong {
+    font-size: 32px;
+    letter-spacing: -3px;
+}
+
+.brand small {
+    text-align: right;
+    font-size: 9px;
+}
+
+/* GREEN LCD SCREEN */
+
+.lcd {
+    background-color: var(--lcd);
+
+    background-image:
+        linear-gradient(#35442c0c 1px, transparent 1px),
+        linear-gradient(90deg, #35442c0c 1px, transparent 1px);
+
+    background-size: 3px 3px;
+    color: var(--ink);
+    border: 5px solid #666b5d;
+    box-shadow: inset 2px 3px 8px #35442c55;
+    padding: 12px;
+}
+
+.lcd button {
+    background: #bbc6ad;
+    color: var(--ink);
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #657259;
+    padding-bottom: 6px;
+    font-size: 11px;
+}
+
+.center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 235px;
+}
+
+.center h2 {
+    font-size: 30px;
+    margin: 8px;
+}
+
+/* MESSAGE COMPOSER */
+
+.compose {
+    height: 235px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+}
+
+.compose label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.compose input,
+.compose textarea {
+    background: #c2cbb3;
+    color: var(--ink);
+    border: 1px solid #657259;
+    padding: 8px;
+    min-width: 0;
+    flex: 1;
+}
+
+.compose label:last-child {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+}
+
+.compose textarea {
+    resize: none;
+    line-height: 1.5;
+}
+
+.keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.keys button {
+    font-size: 12px;
+    padding: 10px 2px;
+    border-radius: 3px;
+}
+
+.keys button:last-child {
+    background: #59664e;
+    color: white;
+}
+
+.device-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #66685c;
+    margin-top: 12px;
+}
+
+/* ARCHIVE */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.toolbar button {
+    font-size: 10px;
+    padding: 5px;
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 37% 63%;
+    padding: 0;
+    min-height: 320px;
+}
+
+.split > div {
+    padding: 10px;
+    min-width: 0;
+    max-height: 390px;
+    overflow: auto;
+}
+
+.split > div:first-child {
+    border-right: 1px solid #657259;
+    background: #bbc6ad55;
+}
+
+.mail {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid #657259;
+    background: transparent !important;
+    padding: 10px 4px;
+    overflow-wrap: anywhere;
+}
+
+.mail.active {
+    background: #35442c22 !important;
+}
+
+.mail small {
+    display: block;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.message {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+    min-height: 130px;
+}
+
+/* TIME PROGRESS BAR */
+
+.meter {
+    height: 9px;
+    background: #87947b;
+    border: 1px solid #657259;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.meter i {
+    display: block;
+    background: var(--ink);
+    height: 100%;
+    width: 100%;
+    transition: width 0.2s;
+}
+
+.status {
+    border: 1px inset white;
+    padding: 5px;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+/* RELEASED SYSTEM REPORT */
+
+.report {
+    text-align: center;
+}
+
+.report h2 {
+    font-size: 64px;
+    margin: 15px 0 0;
+}
+
+.report-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 12px;
+    text-align: left;
+}
+
+/* README NOTEPAD */
+
+.notepad {
+    background: #f4f3ed;
+    border: 2px inset #eee;
+    padding: 16px;
+    line-height: 1.6;
+    font-size: 13px;
+    max-height: 420px;
+    overflow: auto;
+}
+
+.notepad h2,
+.notepad h3 {
+    font-size: 15px;
+}
+
+/* RECYCLE BIN */
+
+.bin {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.bin h2 {
+    font-size: 36px;
+    margin: 0;
+}
+
+/* TIME SIMULATOR */
+
+.demo input {
+    width: 100%;
+    accent-color: var(--ink);
+}
+
+/* LOGIN AND DIALOG */
+
+#login,
+#modal {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--desktop);
+    z-index: 20000;
+    padding: 12px;
+}
+
+#modal {
+    background: #0006;
+    z-index: 30000;
+}
+
+.login {
+    position: relative;
+    width: min(420px, 100%);
+}
+
+.login article {
+    text-align: center;
+    padding: 25px 12px;
+}
+
+.login h1 {
+    font-size: 48px;
+    color: #59664e;
+    margin: 0;
+}
+
+.login h2 {
+    font-size: 19px;
+}
+
+.login small {
+    font-size: 10px;
+}
+
+#choices {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+/* CRT SCREEN TEXTURE */
+
+.crt {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40000;
+
+    background: repeating-linear-gradient(
+        0deg,
+        #0000000b 0px,
+        #0000000b 1px,
+        transparent 1px,
+        transparent 4px
+    );
+
+    box-shadow: inset 0 0 70px #0002;
+}
+
+/* MESSAGE RELEASE ANIMATION */
+
+.releasing {
+    opacity: 0 !important;
+    transition: opacity 1.8s;
+    filter: blur(1px);
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 600px) {
+
+    nav {
+        gap: 2px;
+    }
+
+    .icon {
+        height: 66px;
+        width: 85px;
+        font-size: 10px;
+    }
+
+    .icon svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .wall small {
+        font-size: 7px;
+    }
+
+    .device {
+        padding: 8px;
+    }
+
+    .split > div {
+        padding: 5px;
+    }
+
+    footer #home {
+        font-size: 0;
+    }
+
+    footer #home:first-letter {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
